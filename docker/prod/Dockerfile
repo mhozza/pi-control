@@ -51,4 +51,4 @@ RUN SECRET=dummy-secret-for-collectstatic python manage.py collectstatic --no-in
 
 USER pi
 
-CMD ["sh", "-c", "exec gunicorn --bind ${HOST}:80 --workers=${GUNICORN_WORKERS} pi_control.wsgi:application"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn --bind ${HOST}:80 --workers=${GUNICORN_WORKERS} pi_control.wsgi:application"]
